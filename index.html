@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Nyílászáró Felmérés</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+  <header class="appbar">
+    <h1>Nyílászáró Felmérés</h1>
+    <div class="actions">
+      <button id="btnAdd">+ Új tétel</button>
+      <button id="btnExportCsv" title="Export CSV">CSV</button>
+      <button id="btnExportJson" title="Export JSON">JSON</button>
+      <button id="btnExportPdf" title="PDF jegyzőkönyv">PDF</button>
+      <label class="import-label">
+        Import JSON
+        <input id="importFile" type="file" accept="application/json" />
+      </label>
+      <button id="btnInstall" hidden>Telepítés</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="list">
+      <div class="toolbar">
+        <input id="search" placeholder="Keresés (helyiség, típus, megjegyzés)">
+        <button id="btnClearAll" class="danger" title="Összes törlése">Töröl mind</button>
+      </div>
+      <ul id="itemList"></ul>
+    </aside>
+
+    <section class="editor">
+      <form id="form">
+        <input type="hidden" id="itemId" />
+        <div class="grid">
+          <label>Helyiség
+            <input id="room" required placeholder="pl. Nappali">
+          </label>
+          <label>Típus
+            <select id="type">
+              <option value="ablak">Ablak</option>
+              <option value="erkélyajtó">Erkélyajtó</option>
+              <option value="bejárati ajtó">Bejárati ajtó</option>
+              <option value="beltéri ajtó">Beltéri ajtó</option>
+              <option value="fix üveg">Fix üveg</option>
+            </select>
+          </label>
+          <label>Szélesség (mm)
+            <input id="width" type="number" min="0" required>
+          </label>
+          <label>Magasság (mm)
+            <input id="height" type="number" min="0" required>
+          </label>
+          <label>Nyitásirány
+            <select id="opening">
+              <option value="bal">Balos</option>
+              <option value="jobb">Jobbos</option>
+              <option value="bukó">Bukó</option>
+              <option value="bukó-nyíló bal">Bukó-nyíló bal</option>
+              <option value="bukó-nyíló jobb">Bukó-nyíló jobb</option>
+              <option value="fix">Fix</option>
+            </select>
+          </label>
+          <label>Toktoldózás (mm)
+            <input id="frameExt" type="number" min="0" step="1" placeholder="0">
+          </label>
+          <label>Megjegyzés
+            <input id="note" placeholder="pl. falhiba, mérési megjegyzés">
+          </label>
+        </div>
+
+        <fieldset class="accessories">
+          <legend>Kiegészítők</legend>
+          <div class="grid3">
+            <label class="check">
+              <input type="checkbox" id="accShutter"> Redőny
+            </label>
+            <label>Redőny szélesség (mm)
+              <input id="shutterW" type="number" min="0">
+            </label>
+            <label>Redőny magasság (mm)
+              <input id="shutterH" type="number" min="0">
+            </label>
+
+            <label class="check">
+              <input type="checkbox" id="accMosquito"> Szúnyogháló
+            </label>
+            <label>Szúnyogháló szélesség (mm)
+              <input id="mosqW" type="number" min="0">
+            </label>
+            <label>Szúnyogháló magasság (mm)
+              <input id="mosqH" type="number" min="0">
+            </label>
+
+            <label class="check">
+              <input type="checkbox" id="accSill"> Párkány
+            </label>
+            <label>Párkány szélesség (mm)
+              <input id="sillW" type="number" min="0">
+            </label>
+            <label>Párkány mélység (mm)
+              <input id="sillD" type="number" min="0">
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="buttons">
+          <button type="submit" class="primary">Mentés</button>
+          <button id="btnDelete" type="button" class="danger" disabled>Törlés</button>
+          <button id="btnNew" type="button">Új</button>
+        </div>
+      </form>
+
+      <div class="preview">
+        <h3>Ábrázolás</h3>
+        <div id="svgWrap" class="svgwrap"></div>
+        <div class="preview-actions">
+          <button id="btnPng">Rajz mentése PNG-be</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Offline működés • Adatok a készüléken (IndexedDB) • Telepíthető Androidra</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
